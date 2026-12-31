@@ -1,0 +1,126 @@
+{
+  "name": "threshold_sentinel",
+  "regions": [
+    {
+      "name": "events",
+      "size": 4,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "thresh",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "alert",
+      "size": 1,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [
+    "count",
+    "t"
+  ],
+  "body": [
+    {
+      "kind": "set",
+      "var": "count",
+      "value": {
+        "kind": "const",
+        "value": 0
+      }
+    },
+    {
+      "kind": "loop",
+      "var": "i",
+      "count": {
+        "kind": "const",
+        "value": 4
+      },
+      "body": [
+        {
+          "kind": "set",
+          "var": "count",
+          "value": {
+            "kind": "binop",
+            "op": "add",
+            "left": {
+              "kind": "var",
+              "name": "count"
+            },
+            "right": {
+              "kind": "load",
+              "region": "events",
+              "index": {
+                "kind": "var",
+                "name": "i"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "set",
+      "var": "t",
+      "value": {
+        "kind": "load",
+        "region": "thresh",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "branch",
+      "cond": {
+        "kind": "binop",
+        "op": "lt_s",
+        "left": {
+          "kind": "var",
+          "name": "count"
+        },
+        "right": {
+          "kind": "var",
+          "name": "t"
+        }
+      },
+      "then": [
+        {
+          "kind": "store",
+          "region": "alert",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 0
+          }
+        }
+      ],
+      "orelse": [
+        {
+          "kind": "store",
+          "region": "alert",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 1
+          }
+        },
+        {
+          "kind": "fail",
+          "code": 101
+        }
+      ]
+    }
+  ]
+}

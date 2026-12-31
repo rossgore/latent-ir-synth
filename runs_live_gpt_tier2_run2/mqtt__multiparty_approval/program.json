@@ -1,0 +1,177 @@
+{
+  "name": "multiparty_approval",
+  "regions": [
+    {
+      "name": "party_a",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "party_b",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "party_c",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "approved",
+      "size": 1,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [
+    "a",
+    "b",
+    "c",
+    "ab",
+    "ac",
+    "bc",
+    "sum",
+    "approved_bit"
+  ],
+  "body": [
+    {
+      "kind": "set",
+      "var": "a",
+      "value": {
+        "kind": "load",
+        "region": "party_a",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "b",
+      "value": {
+        "kind": "load",
+        "region": "party_b",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "c",
+      "value": {
+        "kind": "load",
+        "region": "party_c",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "ab",
+      "value": {
+        "kind": "binop",
+        "op": "mul",
+        "left": {
+          "kind": "var",
+          "name": "a"
+        },
+        "right": {
+          "kind": "var",
+          "name": "b"
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "ac",
+      "value": {
+        "kind": "binop",
+        "op": "mul",
+        "left": {
+          "kind": "var",
+          "name": "a"
+        },
+        "right": {
+          "kind": "var",
+          "name": "c"
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "bc",
+      "value": {
+        "kind": "binop",
+        "op": "mul",
+        "left": {
+          "kind": "var",
+          "name": "b"
+        },
+        "right": {
+          "kind": "var",
+          "name": "c"
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "sum",
+      "value": {
+        "kind": "binop",
+        "op": "add",
+        "left": {
+          "kind": "binop",
+          "op": "add",
+          "left": {
+            "kind": "var",
+            "name": "ab"
+          },
+          "right": {
+            "kind": "var",
+            "name": "ac"
+          }
+        },
+        "right": {
+          "kind": "var",
+          "name": "bc"
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "approved_bit",
+      "value": {
+        "kind": "binop",
+        "op": "ne",
+        "left": {
+          "kind": "var",
+          "name": "sum"
+        },
+        "right": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "store",
+      "region": "approved",
+      "index": {
+        "kind": "const",
+        "value": 0
+      },
+      "value": {
+        "kind": "var",
+        "name": "approved_bit"
+      }
+    }
+  ]
+}

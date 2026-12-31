@@ -1,0 +1,162 @@
+{
+  "timestamp_utc": "2026-12-31T14:58:07.319099+00:00",
+  "task_id": "threshold_sentinel",
+  "tier": 2,
+  "target_id": "mqtt",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "2a2cb438392119bdc60d7625ae8b5b57df495c32b44f474ba5c49209c2db8d81",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "accepted",
+  "rounds_used": 2,
+  "program_sha256": "7d210898fd4372c0434f5488d5f349d2bd44345e16aca471ac748edd10b56c5b",
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 139,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 113,
+        "subtotal": 113
+      },
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": 4,
+        "subtotal": 8
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 2,
+        "subtotal": 2
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "assignment to undeclared local 'count'"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 4,
+          "counterexamples": [
+            {
+              "error": "static validation error: assignment to undeclared local 'count'"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "feasible_claim": true,
+      "prediction": "PASS: The repaired program should satisfy validation and produce the same alert semantics with minimal runtime cost.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 4,
+          "cases_total": 4,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 139,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 1,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 2,
+            "ARITH": 2,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 113,
+              "subtotal": 113
+            },
+            "BRANCH": {
+              "count": 1,
+              "weight": 12,
+              "subtotal": 12
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": 4,
+              "subtotal": 8
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": 2,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "name": "multiparty_approval",
+  "regions": [
+    {
+      "name": "party_a",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "party_b",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "party_c",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "approved",
+      "size": 1,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [
+    "votes"
+  ],
+  "body": [
+    {
+      "kind": "set",
+      "var": "votes",
+      "value": {
+        "kind": "binop",
+        "op": "add",
+        "left": {
+          "kind": "binop",
+          "op": "add",
+          "left": {
+            "kind": "load",
+            "region": "party_a",
+            "index": {
+              "kind": "const",
+              "value": 0
+            }
+          },
+          "right": {
+            "kind": "load",
+            "region": "party_b",
+            "index": {
+              "kind": "const",
+              "value": 0
+            }
+          }
+        },
+        "right": {
+          "kind": "load",
+          "region": "party_c",
+          "index": {
+            "kind": "const",
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "kind": "branch",
+      "cond": {
+        "kind": "binop",
+        "op": "ge_u",
+        "left": {
+          "kind": "var",
+          "name": "votes"
+        },
+        "right": {
+          "kind": "const",
+          "value": 2
+        }
+      },
+      "then": [
+        {
+          "kind": "store",
+          "region": "approved",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 1
+          }
+        }
+      ],
+      "orelse": [
+        {
+          "kind": "store",
+          "region": "approved",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "multiparty_approval",
+  "tier": 2,
+  "description": "Two-of-three multiparty approval gate over disjoint single-byte vote regions party_a[0], party_b[0], and party_c[0] (each 0 or 1). Store 0x01 into approved[0] when at least two parties vote 1, and 0x00 otherwise.",
+  "required_regions": [
+    {"name": "party_a", "size": 1, "role": "input"},
+    {"name": "party_b", "size": 1, "role": "input"},
+    {"name": "party_c", "size": 1, "role": "input"},
+    {"name": "approved", "size": 1, "role": "output"}
+  ],
+  "cases": [
+    {"id": "zero_votes", "inputs_hex": {"party_a": "00", "party_b": "00", "party_c": "00"}, "expected_status": 0, "expected_regions_hex": {"approved": "00"}},
+    {"id": "one_vote", "inputs_hex": {"party_a": "01", "party_b": "00", "party_c": "00"}, "expected_status": 0, "expected_regions_hex": {"approved": "00"}},
+    {"id": "two_votes_ab", "inputs_hex": {"party_a": "01", "party_b": "01", "party_c": "00"}, "expected_status": 0, "expected_regions_hex": {"approved": "01"}},
+    {"id": "two_votes_bc", "inputs_hex": {"party_a": "00", "party_b": "01", "party_c": "01"}, "expected_status": 0, "expected_regions_hex": {"approved": "01"}},
+    {"id": "three_votes", "inputs_hex": {"party_a": "01", "party_b": "01", "party_c": "01"}, "expected_status": 0, "expected_regions_hex": {"approved": "01"}}
+  ],
+  "reference_program": {
+    "name": "multiparty_approval",
+    "regions": [
+      {"name": "party_a", "size": 1, "role": "input", "init_hex": null},
+      {"name": "party_b", "size": 1, "role": "input", "init_hex": null},
+      {"name": "party_c", "size": 1, "role": "input", "init_hex": null},
+      {"name": "approved", "size": 1, "role": "output", "init_hex": null}
+    ],
+    "locals": ["votes"],
+    "body": [
+      {
+        "kind": "set",
+        "var": "votes",
+        "value": {
+          "kind": "binop",
+          "op": "add",
+          "left": {
+            "kind": "binop",
+            "op": "add",
+            "left": {"kind": "load", "region": "party_a", "index": {"kind": "const", "value": 0}},
+            "right": {"kind": "load", "region": "party_b", "index": {"kind": "const", "value": 0}}
+          },
+          "right": {"kind": "load", "region": "party_c", "index": {"kind": "const", "value": 0}}
+        }
+      },
+      {
+        "kind": "branch",
+        "cond": {
+          "kind": "binop",
+          "op": "ge_u",
+          "left": {"kind": "var", "name": "votes"},
+          "right": {"kind": "const", "value": 2}
+        },
+        "then": [
+          {"kind": "store", "region": "approved", "index": {"kind": "const", "value": 0}, "value": {"kind": "const", "value": 1}}
+        ],
+        "orelse": [
+          {"kind": "store", "region": "approved", "index": {"kind": "const", "value": 0}, "value": {"kind": "const", "value": 0}}
+        ]
+      }
+    ]
+  }
+}

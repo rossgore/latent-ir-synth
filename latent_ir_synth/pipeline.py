@@ -105,25 +105,15 @@ class OpenAIProvider:
         return self._call(build_repair_user_prompt(spec, capability_profile, prior_program, verdict))
 
 
-def synthesize_task(
-    spec_path: Path,
-    profile_path: Path,
-    out_dir: Path,
+def _run_single_candidate(
+    spec: dict,
+    profile: dict,
     provider,
-    max_repair_rounds: int = 3,
+    max_repair_rounds: int,
     few_shot_examples=None,
+    candidate_index: int = 0,
 ) -> dict:
-    """Run the frozen five-step synthesis gate for one (benchmark, target) pair."""
-    spec_path = Path(spec_path)
-    profile_path = Path(profile_path)
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    spec_sha = sha256_file(spec_path)
-    profile_sha = sha256_file(profile_path)
-
+    """Run one candidate generation + bounded repair trajectory."""
     attempts = []
     proposal = provider.generate(spec, profile, few_shot_examples=few_shot_examples)
     final_status = "rejected"
@@ -149,7 +139,12 @@ def synthesize_task(
             err_verdict = {
                 "accepted": False,
                 "capability": {"feasible": False, "unsupported_ops": [], "error": str(exc)},
-                "oracle": {"passed": False, "cases_passed": 0, "cases_total": len(spec.get("cases", [])), "counterexamples": [{"error": f"static validation error: {exc}"}]},
+                "oracle": {
+                    "passed": False,
+                    "cases_passed": 0,
+                    "cases_total": len(spec.get("cases", [])),
+                    "counterexamples": [{"error": f"static validation error: {exc}"}],
+                },
                 "cost": {"unit": profile.get("cost_model", {}).get("unit", ""), "total_cost": None},
             }
             attempts.append({"round": round_idx, "feasible_claim": True, "verdict": err_verdict})
@@ -182,13 +177,107 @@ def synthesize_task(
         if round_idx < max_repair_rounds:
             proposal = provider.repair(spec, profile, program_to_dict(prog), verdict)
 
-    if accepted_program is not None:
+    return {
+        "candidate_index": candidate_index,
+        "status": final_status,
+        "rounds_used": len(attempts),
+        "cost": final_verdict["cost"] if final_verdict else None,
+        "program": accepted_program,
+        "attempts": attempts,
+    }
+
+
+def rank_candidates(candidates: list) -> dict:
+    """Select the lowest-cost verified candidate, breaking ties by rounds then index."""
+    accepted = [
+        c for c in candidates
+        if c["status"] == "accepted" and c["program"] is not None and c["cost"] is not None
+    ]
+    if accepted:
+        accepted.sort(key=lambda c: (c["cost"]["total_cost"], c["rounds_used"], c["candidate_index"]))
+        winner = accepted[0]
+        costs = [c["cost"]["total_cost"] for c in accepted]
+        return {
+            "status": "accepted",
+            "winner": winner,
+            "accepted_count": len(accepted),
+            "cost_spread": {
+                "unit": winner["cost"]["unit"],
+                "min_cost": min(costs),
+                "max_cost": max(costs),
+                "savings": max(costs) - min(costs),
+            },
+        }
+
+    if any(c["status"] == "refused_capability_gate" for c in candidates):
+        status = "refused_capability_gate"
+    elif all(c["status"] == "refused_infeasible" for c in candidates):
+        status = "refused_infeasible"
+    else:
+        status = "rejected"
+    return {
+        "status": status,
+        "winner": candidates[0] if candidates else None,
+        "accepted_count": 0,
+        "cost_spread": None,
+    }
+
+
+def synthesize_task(
+    spec_path: Path,
+    profile_path: Path,
+    out_dir: Path,
+    provider,
+    max_repair_rounds: int = 3,
+    few_shot_examples=None,
+    num_candidates: int = 1,
+) -> dict:
+    """Run the frozen five-step synthesis gate with multi-candidate cost-guided ranking."""
+    spec_path = Path(spec_path)
+    profile_path = Path(profile_path)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    profile = json.loads(profile_path.read_text(encoding="utf-8"))
+    spec_sha = sha256_file(spec_path)
+    profile_sha = sha256_file(profile_path)
+
+    k = max(1, int(num_candidates))
+    candidates = [
+        _run_single_candidate(
+            spec,
+            profile,
+            provider,
+            max_repair_rounds=max_repair_rounds,
+            few_shot_examples=few_shot_examples,
+            candidate_index=i,
+        )
+        for i in range(k)
+    ]
+    ranked = rank_candidates(candidates)
+    winner = ranked["winner"]
+    final_status = ranked["status"]
+
+    if final_status == "accepted" and winner is not None and winner["program"] is not None:
+        accepted_program = winner["program"]
         prog_json = json.dumps(program_to_dict(accepted_program), indent=2) + "\n"
         (out_dir / "program.json").write_text(prog_json, encoding="utf-8")
         (out_dir / "program.lir.txt").write_text(render_program_text(accepted_program), encoding="utf-8")
         prog_sha = sha256_bytes(prog_json.encode("utf-8"))
     else:
         prog_sha = None
+
+    candidates_summary = [
+        {
+            "candidate_index": c["candidate_index"],
+            "status": c["status"],
+            "rounds_used": c["rounds_used"],
+            "total_cost": c["cost"]["total_cost"] if c["cost"] else None,
+            "unit": c["cost"]["unit"] if c["cost"] else None,
+        }
+        for c in candidates
+    ]
 
     manifest = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -199,10 +288,15 @@ def synthesize_task(
         "spec_sha256": spec_sha,
         "capability_profile_sha256": profile_sha,
         "status": final_status,
-        "rounds_used": len(attempts),
+        "num_candidates": k,
+        "accepted_candidates": ranked["accepted_count"],
+        "selected_candidate_index": winner["candidate_index"] if winner else None,
+        "cost_spread": ranked["cost_spread"],
+        "rounds_used": winner["rounds_used"] if winner else 0,
         "program_sha256": prog_sha,
-        "cost": final_verdict["cost"] if final_verdict else None,
-        "attempts": attempts,
+        "cost": winner["cost"] if winner else None,
+        "candidates_summary": candidates_summary,
+        "attempts": winner["attempts"] if winner else [],
     }
     (out_dir / "synthesis_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest

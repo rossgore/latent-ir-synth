@@ -1,0 +1,136 @@
+{
+  "timestamp_utc": "2026-12-31T14:58:40.767360+00:00",
+  "task_id": "threshold_sentinel",
+  "tier": 2,
+  "target_id": "mqtt",
+  "provider": "openai:claude_sonnet_4_6",
+  "spec_sha256": "2a2cb438392119bdc60d7625ae8b5b57df495c32b44f474ba5c49209c2db8d81",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "94b737f00393e53c155fd0e697b25854d0f2dc472db375c15fc0507117d45a18",
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 139,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 113,
+        "subtotal": 113
+      },
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": 4,
+        "subtotal": 8
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 2,
+        "subtotal": 2
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: All four cases should pass \u2014 below_threshold stores 0x00 and exits 0, at_threshold and above_threshold store 0x01 and abort with 101, zero_events_safe stores 0x00 and exits 0; estimated cost ~113 (LOOP) + 4*1 (loads) + 4*4 (arith in loop) + 1 (thresh load) + 12 (branch) + 1 (store) + 2 (fail) \u2248 149 session_slots.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 4,
+          "cases_total": 4,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 139,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 1,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 2,
+            "ARITH": 2,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 113,
+              "subtotal": 113
+            },
+            "BRANCH": {
+              "count": 1,
+              "weight": 12,
+              "subtotal": 12
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": 4,
+              "subtotal": 8
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": 2,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}

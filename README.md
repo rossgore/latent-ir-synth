@@ -10,8 +10,8 @@ Each module has one clear responsibility in the verification-guided synthesis lo
 2. `latent_ir_synth/program_io.py` loads and serializes strict JSON representations of `latent_ir.ir.Program` objects, runs `latent_ir.ir.validate` on construction, and renders readable text listings.
 3. `latent_ir_synth/verifier.py` implements the deterministic acceptance gate. It checks `latent_ir.ir.requirements(program)` against `capability_profile.json`, runs all frozen test cases on `latent_ir.ir_interpreter.execute`, records minimal counterexamples on failure, and computes target-weighted static cost.
 4. `latent_ir_synth/prompts.py` defines target-neutral system and user prompts for candidate synthesis and counterexample-guided repair.
-5. `latent_ir_synth/pipeline.py` runs the five-step synthesis loop (`ReplayProvider` for deterministic baseline verification and `OpenAIProvider` for live language-model synthesis) and records SHA-256 audit hashes in `synthesis_manifest.json`.
-6. `benchmarks/` holds Tier 1 core conformance specs (`branch_select.json`, `bounded_loop_sum.json`, `fail_no_rollback.json`), a Tier 2 two-party coordination spec (`publication_gate.json`), and a Tier 3 straight-line memory benchmark (`memory_copy.json`) that separates memory-only targets such as OpenPLC Modbus from control-flow targets.
+5. `latent_ir_synth/pipeline.py` runs the five-step synthesis loop (`ReplayProvider` for deterministic baseline verification and `OpenAIProvider` for live language-model synthesis), ranks multiple verified candidates by target-weighted lowering cost (`--candidates k`), and records SHA-256 audit hashes and cost spreads in `synthesis_manifest.json`.
+6. `benchmarks/` holds Tier 1 core conformance specs (`branch_select.json`, `bounded_loop_sum.json`, `fail_no_rollback.json`), Tier 2 protocol and coordination specs (`publication_gate.json`, `threshold_sentinel.json`, `multiparty_approval.json`), and a Tier 3 straight-line memory benchmark (`memory_copy.json`) that separates memory-only targets such as OpenPLC Modbus from control-flow targets.
 
 ## Running the Exporter, Replay Benchmarks, and Tests
 

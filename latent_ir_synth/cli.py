@@ -24,6 +24,7 @@ def main(argv=None):
     p_syn.add_argument("--model", default="gpt_5_4_mini")
     p_syn.add_argument("--base-url", default="http://127.0.0.1:18080/v1")
     p_syn.add_argument("--max-repairs", type=int, default=3)
+    p_syn.add_argument("--candidates", type=int, default=1, help="Number of candidates to synthesize and rank by cost.")
 
     args = parser.parse_args(argv)
     if args.cmd == "export-profile":
@@ -58,6 +59,7 @@ def main(argv=None):
                     out_root / f"{t_name}__{s_name}",
                     provider,
                     max_repair_rounds=args.max_repairs,
+                    num_candidates=args.candidates,
                 )
                 cost_str = (
                     f"{m['cost']['total_cost']} {m['cost']['unit']}"

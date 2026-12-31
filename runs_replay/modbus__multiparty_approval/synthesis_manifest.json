@@ -1,0 +1,113 @@
+{
+  "timestamp_utc": "2026-12-31T14:57:48.147684+00:00",
+  "task_id": "multiparty_approval",
+  "tier": 2,
+  "target_id": "modbus",
+  "provider": "replay",
+  "spec_sha256": "c07210307f50d6e93f1ee7c32beb4b895551fc73de3542c4a4cd7f6c076a1054",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_capability_gate",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": {
+    "unit": "register_transactions",
+    "total_cost": 5,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 1,
+      "MEM_LOAD": 3,
+      "MEM_STORE": 2,
+      "ARITH": 3,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 1,
+        "weight": null,
+        "subtotal": null
+      },
+      "MEM_LOAD": {
+        "count": 3,
+        "weight": 1,
+        "subtotal": 3
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 3,
+        "weight": null,
+        "subtotal": null
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: reference program matches spec.",
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "required_ops": [
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": [
+            "BRANCH",
+            "ARITH"
+          ]
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 5,
+          "cases_total": 5,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "register_transactions",
+          "total_cost": 5,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 1,
+            "MEM_LOAD": 3,
+            "MEM_STORE": 2,
+            "ARITH": 3,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "BRANCH": {
+              "count": 1,
+              "weight": null,
+              "subtotal": null
+            },
+            "MEM_LOAD": {
+              "count": 3,
+              "weight": 1,
+              "subtotal": 3
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 3,
+              "weight": null,
+              "subtotal": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

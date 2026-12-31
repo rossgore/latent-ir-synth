@@ -1,0 +1,122 @@
+{
+  "timestamp_utc": "2026-12-31T14:58:33.961038+00:00",
+  "task_id": "multiparty_approval",
+  "tier": 2,
+  "target_id": "redis",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "c07210307f50d6e93f1ee7c32beb4b895551fc73de3542c4a4cd7f6c076a1054",
+  "capability_profile_sha256": "a389251243691f3fb72e256833a1faa745f5252f965c12c51d7ca7a3565dcffb",
+  "status": "rejected",
+  "rounds_used": 4,
+  "program_sha256": null,
+  "cost": {
+    "unit": "bitmap_gates",
+    "total_cost": null
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "locals must be unique identifiers"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 5,
+          "counterexamples": [
+            {
+              "error": "static validation error: locals must be unique identifiers"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "locals must be unique identifiers"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 5,
+          "counterexamples": [
+            {
+              "error": "static validation error: locals must be unique identifiers"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 2,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "locals must be unique identifiers"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 5,
+          "counterexamples": [
+            {
+              "error": "static validation error: locals must be unique identifiers"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 3,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "locals must be unique identifiers"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 5,
+          "counterexamples": [
+            {
+              "error": "static validation error: locals must be unique identifiers"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    }
+  ]
+}

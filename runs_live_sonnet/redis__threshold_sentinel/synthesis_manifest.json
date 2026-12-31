@@ -1,0 +1,136 @@
+{
+  "timestamp_utc": "2026-12-31T14:58:49.682945+00:00",
+  "task_id": "threshold_sentinel",
+  "tier": 2,
+  "target_id": "redis",
+  "provider": "openai:claude_sonnet_4_6",
+  "spec_sha256": "2a2cb438392119bdc60d7625ae8b5b57df495c32b44f474ba5c49209c2db8d81",
+  "capability_profile_sha256": "a389251243691f3fb72e256833a1faa745f5252f965c12c51d7ca7a3565dcffb",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "94b737f00393e53c155fd0e697b25854d0f2dc472db375c15fc0507117d45a18",
+  "cost": {
+    "unit": "bitmap_gates",
+    "total_cost": 543,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 397,
+        "subtotal": 397
+      },
+      "BRANCH": {
+        "count": 1,
+        "weight": 122,
+        "subtotal": 122
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": 8,
+        "subtotal": 16
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 4,
+        "subtotal": 4
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: All four cases should pass; estimated cost is 1 LOOP (397) + 4 MEM_LOADs in loop body (4) + 1 ARITH add per iteration (8\u00d74=32) + 1 BRANCH (122) + 2 MEM_STOREs (2) + 1 FAIL (4) = ~561 bitmap_gates on the alert-triggered path.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 4,
+          "cases_total": 4,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": 543,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 1,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 2,
+            "ARITH": 2,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 397,
+              "subtotal": 397
+            },
+            "BRANCH": {
+              "count": 1,
+              "weight": 122,
+              "subtotal": 122
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": 8,
+              "subtotal": 16
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": 4,
+              "subtotal": 4
+            }
+          }
+        }
+      }
+    }
+  ]
+}

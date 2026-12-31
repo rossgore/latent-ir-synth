@@ -1,0 +1,14 @@
+PROGRAM threshold_sentinel
+  REGION events role=input size=4
+  REGION thresh role=input size=1
+  REGION alert role=output size=1
+  LOCALS count
+BODY:
+  SET count = 0
+  LOOP i IN 0..4:
+    SET count = (add count events[i])
+  BRANCH (ge_u count thresh[0]):
+    STORE alert[0] = 1
+    FAIL 101
+  ELSE:
+    STORE alert[0] = 0

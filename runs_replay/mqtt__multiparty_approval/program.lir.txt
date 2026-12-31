@@ -1,0 +1,12 @@
+PROGRAM multiparty_approval
+  REGION party_a role=input size=1
+  REGION party_b role=input size=1
+  REGION party_c role=input size=1
+  REGION approved role=output size=1
+  LOCALS votes
+BODY:
+  SET votes = (add (add party_a[0] party_b[0]) party_c[0])
+  BRANCH (ge_u votes 2):
+    STORE approved[0] = 1
+  ELSE:
+    STORE approved[0] = 0

@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-31T14:58:35.001817+00:00",
+  "task_id": "threshold_sentinel",
+  "tier": 2,
+  "target_id": "modbus",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "2a2cb438392119bdc60d7625ae8b5b57df495c32b44f474ba5c49209c2db8d81",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_infeasible",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": null,
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": false,
+      "reason": "The target is memory-only and does not support control flow, arithmetic, loops, or comparisons, so the threshold-and-abort behavior cannot be expressed in the supported IR subset.",
+      "verdict": null
+    }
+  ]
+}

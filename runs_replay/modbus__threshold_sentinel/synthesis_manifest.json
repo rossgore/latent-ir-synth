@@ -1,0 +1,137 @@
+{
+  "timestamp_utc": "2026-12-31T14:57:48.147241+00:00",
+  "task_id": "threshold_sentinel",
+  "tier": 2,
+  "target_id": "modbus",
+  "provider": "replay",
+  "spec_sha256": "2a2cb438392119bdc60d7625ae8b5b57df495c32b44f474ba5c49209c2db8d81",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_capability_gate",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": {
+    "unit": "register_transactions",
+    "total_cost": 4,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": null,
+        "subtotal": null
+      },
+      "BRANCH": {
+        "count": 1,
+        "weight": null,
+        "subtotal": null
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": null,
+        "subtotal": null
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": null,
+        "subtotal": null
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: reference program matches spec.",
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "required_ops": [
+            "LOOP",
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": [
+            "LOOP",
+            "BRANCH",
+            "ARITH",
+            "FAIL"
+          ]
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 4,
+          "cases_total": 4,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "register_transactions",
+          "total_cost": 4,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 1,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 2,
+            "ARITH": 2,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": null,
+              "subtotal": null
+            },
+            "BRANCH": {
+              "count": 1,
+              "weight": null,
+              "subtotal": null
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": null,
+              "subtotal": null
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": null,
+              "subtotal": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

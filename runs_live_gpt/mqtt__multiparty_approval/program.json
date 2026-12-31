@@ -1,0 +1,149 @@
+{
+  "name": "multiparty_approval",
+  "regions": [
+    {
+      "name": "party_a",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "party_b",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "party_c",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "approved",
+      "size": 1,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [
+    "a",
+    "b",
+    "c",
+    "sum",
+    "ge2"
+  ],
+  "body": [
+    {
+      "kind": "set",
+      "var": "a",
+      "value": {
+        "kind": "load",
+        "region": "party_a",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "b",
+      "value": {
+        "kind": "load",
+        "region": "party_b",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "c",
+      "value": {
+        "kind": "load",
+        "region": "party_c",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "sum",
+      "value": {
+        "kind": "binop",
+        "op": "add",
+        "left": {
+          "kind": "binop",
+          "op": "add",
+          "left": {
+            "kind": "var",
+            "name": "a"
+          },
+          "right": {
+            "kind": "var",
+            "name": "b"
+          }
+        },
+        "right": {
+          "kind": "var",
+          "name": "c"
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "ge2",
+      "value": {
+        "kind": "binop",
+        "op": "ge_u",
+        "left": {
+          "kind": "var",
+          "name": "sum"
+        },
+        "right": {
+          "kind": "const",
+          "value": 2
+        }
+      }
+    },
+    {
+      "kind": "branch",
+      "cond": {
+        "kind": "var",
+        "name": "ge2"
+      },
+      "then": [
+        {
+          "kind": "store",
+          "region": "approved",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 1
+          }
+        }
+      ],
+      "orelse": [
+        {
+          "kind": "store",
+          "region": "approved",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 0
+          }
+        }
+      ]
+    }
+  ]
+}

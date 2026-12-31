@@ -1,0 +1,16 @@
+PROGRAM multiparty_approval
+  REGION party_a role=input size=1
+  REGION party_b role=input size=1
+  REGION party_c role=input size=1
+  REGION approved role=output size=1
+  LOCALS a, b, c, ab, ac, bc, sum, approved_bit
+BODY:
+  SET a = party_a[0]
+  SET b = party_b[0]
+  SET c = party_c[0]
+  SET ab = (mul a b)
+  SET ac = (mul a c)
+  SET bc = (mul b c)
+  SET sum = (add (add ab ac) bc)
+  SET approved_bit = (ne sum 0)
+  STORE approved[0] = approved_bit

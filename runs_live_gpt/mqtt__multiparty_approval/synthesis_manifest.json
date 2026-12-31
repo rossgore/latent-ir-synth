@@ -1,0 +1,114 @@
+{
+  "timestamp_utc": "2026-12-31T14:58:11.525120+00:00",
+  "task_id": "multiparty_approval",
+  "tier": 2,
+  "target_id": "mqtt",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "c07210307f50d6e93f1ee7c32beb4b895551fc73de3542c4a4cd7f6c076a1054",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "8507ac5346f675884dc0f4603017caadddce139b178d2229d17385d457fba7b8",
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 29,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 1,
+      "MEM_LOAD": 3,
+      "MEM_STORE": 2,
+      "ARITH": 3,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 3,
+        "weight": 1,
+        "subtotal": 3
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 3,
+        "weight": 4,
+        "subtotal": 12
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: The oracle should accept and store 0x01 exactly when at least two votes are 1, with low session-slot cost from three loads, a few arithmetic ops, and one branch.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 5,
+          "cases_total": 5,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 29,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 1,
+            "MEM_LOAD": 3,
+            "MEM_STORE": 2,
+            "ARITH": 3,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "BRANCH": {
+              "count": 1,
+              "weight": 12,
+              "subtotal": 12
+            },
+            "MEM_LOAD": {
+              "count": 3,
+              "weight": 1,
+              "subtotal": 3
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 3,
+              "weight": 4,
+              "subtotal": 12
+            }
+          }
+        }
+      }
+    }
+  ]
+}

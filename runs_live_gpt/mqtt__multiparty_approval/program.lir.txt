@@ -1,0 +1,16 @@
+PROGRAM multiparty_approval
+  REGION party_a role=input size=1
+  REGION party_b role=input size=1
+  REGION party_c role=input size=1
+  REGION approved role=output size=1
+  LOCALS a, b, c, sum, ge2
+BODY:
+  SET a = party_a[0]
+  SET b = party_b[0]
+  SET c = party_c[0]
+  SET sum = (add (add a b) c)
+  SET ge2 = (ge_u sum 2)
+  BRANCH ge2:
+    STORE approved[0] = 1
+  ELSE:
+    STORE approved[0] = 0
