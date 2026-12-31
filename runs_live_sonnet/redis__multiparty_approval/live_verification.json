@@ -1,0 +1,97 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "multiparty_approval",
+  "program_path": "runs_live_sonnet/redis__multiparty_approval/program.json",
+  "program_sha256": "39ab57735ea2f66e6a1fc87b37e0a8fb70af4fa6e4d08dfb8869d21f67d6c948",
+  "static_cost_estimate": {
+    "unit": "bitmap_gates",
+    "total_cost": 151,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 1,
+      "MEM_LOAD": 3,
+      "MEM_STORE": 2,
+      "ARITH": 3,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 1,
+        "weight": 122,
+        "subtotal": 122
+      },
+      "MEM_LOAD": {
+        "count": 3,
+        "weight": 1,
+        "subtotal": 3
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 3,
+        "weight": 8,
+        "subtotal": 24
+      }
+    }
+  },
+  "verdict": "live_verified",
+  "target": "redis",
+  "target_version": "Redis server v=7.2.12 sha=00000000:0 malloc=libc bits=64 build=4db1677df88257fe",
+  "lowering": {
+    "unit": "bitmap_gates",
+    "primitive_count": 101,
+    "gate_count": 101,
+    "input_bit_keys": 24,
+    "max_loop_stages": 16
+  },
+  "cases": [
+    {
+      "case_id": "zero_votes",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 101,
+      "elapsed_ms": 0.82
+    },
+    {
+      "case_id": "one_vote",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 101,
+      "elapsed_ms": 0.49
+    },
+    {
+      "case_id": "two_votes_ab",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 101,
+      "elapsed_ms": 0.46
+    },
+    {
+      "case_id": "two_votes_bc",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 101,
+      "elapsed_ms": 0.45
+    },
+    {
+      "case_id": "three_votes",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 101,
+      "elapsed_ms": 0.74
+    }
+  ]
+}

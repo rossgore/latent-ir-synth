@@ -1,0 +1,92 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "publication_gate",
+  "program_path": "runs_live_sonnet/mqtt__publication_gate/program.json",
+  "program_sha256": "45ccb4e878908d1bf9629405e4f5a1f8c020093419d578702916fdcc38f2ebb7",
+  "static_cost_estimate": {
+    "unit": "session_slots",
+    "total_cost": 20,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 4,
+        "subtotal": 4
+      }
+    }
+  },
+  "verdict": "live_verified",
+  "target": "mqtt",
+  "target_version": "mosquitto version 2.0.22",
+  "lowering": {
+    "unit": "session_slots",
+    "primitive_count": 4,
+    "slot_count": 4,
+    "positive_slots": 2,
+    "negative_slots": 2,
+    "ownership": {
+      "coord": "coordinator",
+      "worker": "worker"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "match_nonzero",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "trace_events": 13,
+      "elapsed_ms": 94.7
+    },
+    {
+      "case_id": "match_zero",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "trace_events": 13,
+      "elapsed_ms": 95.9
+    },
+    {
+      "case_id": "mismatch_a",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "trace_events": 13,
+      "elapsed_ms": 92.03
+    },
+    {
+      "case_id": "mismatch_b",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "trace_events": 13,
+      "elapsed_ms": 95.92
+    }
+  ]
+}

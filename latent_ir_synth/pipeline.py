@@ -112,6 +112,7 @@ def _run_single_candidate(
     max_repair_rounds: int,
     few_shot_examples=None,
     candidate_index: int = 0,
+    verify_lowering: bool = False,
 ) -> dict:
     """Run one candidate generation + bounded repair trajectory."""
     attempts = []
@@ -155,7 +156,7 @@ def _run_single_candidate(
             final_status = "rejected"
             break
 
-        verdict = check_program(prog, profile, spec)
+        verdict = check_program(prog, profile, spec, verify_lowering=verify_lowering)
         attempts.append(
             {
                 "round": round_idx,
@@ -182,6 +183,7 @@ def _run_single_candidate(
         "status": final_status,
         "rounds_used": len(attempts),
         "cost": final_verdict["cost"] if final_verdict else None,
+        "lowering": final_verdict.get("lowering") if final_verdict else None,
         "program": accepted_program,
         "attempts": attempts,
     }
@@ -231,6 +233,7 @@ def synthesize_task(
     max_repair_rounds: int = 3,
     few_shot_examples=None,
     num_candidates: int = 1,
+    verify_lowering: bool = False,
 ) -> dict:
     """Run the frozen five-step synthesis gate with multi-candidate cost-guided ranking."""
     spec_path = Path(spec_path)
@@ -252,6 +255,7 @@ def synthesize_task(
             max_repair_rounds=max_repair_rounds,
             few_shot_examples=few_shot_examples,
             candidate_index=i,
+            verify_lowering=verify_lowering,
         )
         for i in range(k)
     ]
@@ -289,12 +293,14 @@ def synthesize_task(
         "capability_profile_sha256": profile_sha,
         "status": final_status,
         "num_candidates": k,
+        "verify_lowering": verify_lowering,
         "accepted_candidates": ranked["accepted_count"],
         "selected_candidate_index": winner["candidate_index"] if winner else None,
         "cost_spread": ranked["cost_spread"],
         "rounds_used": winner["rounds_used"] if winner else 0,
         "program_sha256": prog_sha,
         "cost": winner["cost"] if winner else None,
+        "lowering": winner["lowering"] if winner else None,
         "candidates_summary": candidates_summary,
         "attempts": winner["attempts"] if winner else [],
     }

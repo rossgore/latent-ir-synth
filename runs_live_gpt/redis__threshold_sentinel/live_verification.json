@@ -1,0 +1,98 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "threshold_sentinel",
+  "program_path": "runs_live_gpt/redis__threshold_sentinel/program.json",
+  "program_sha256": "7d210898fd4372c0434f5488d5f349d2bd44345e16aca471ac748edd10b56c5b",
+  "static_cost_estimate": {
+    "unit": "bitmap_gates",
+    "total_cost": 543,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 397,
+        "subtotal": 397
+      },
+      "BRANCH": {
+        "count": 1,
+        "weight": 122,
+        "subtotal": 122
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": 8,
+        "subtotal": 16
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 4,
+        "subtotal": 4
+      }
+    }
+  },
+  "verdict": "live_verified",
+  "target": "redis",
+  "target_version": "Redis server v=7.2.12 sha=00000000:0 malloc=libc bits=64 build=4db1677df88257fe",
+  "lowering": {
+    "unit": "bitmap_gates",
+    "primitive_count": 181,
+    "gate_count": 181,
+    "input_bit_keys": 40,
+    "max_loop_stages": 16
+  },
+  "cases": [
+    {
+      "case_id": "below_threshold",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 181,
+      "elapsed_ms": 1.22
+    },
+    {
+      "case_id": "at_threshold_trips",
+      "passed": true,
+      "reference_status": 101,
+      "live_status": 101,
+      "region_diffs": {},
+      "gates_executed": 181,
+      "elapsed_ms": 0.82
+    },
+    {
+      "case_id": "above_threshold_trips",
+      "passed": true,
+      "reference_status": 101,
+      "live_status": 101,
+      "region_diffs": {},
+      "gates_executed": 181,
+      "elapsed_ms": 0.82
+    },
+    {
+      "case_id": "zero_events_safe",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 181,
+      "elapsed_ms": 0.8
+    }
+  ]
+}

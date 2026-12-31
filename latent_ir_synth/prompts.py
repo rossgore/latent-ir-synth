@@ -68,9 +68,17 @@ def build_repair_user_prompt(spec: dict, capability_profile: dict, prior_program
         "counterexamples": verdict["oracle"]["counterexamples"][:3],
         "supported_ir_ops": capability_profile["supported_ir_ops"],
     }
+    lowering = verdict.get("lowering")
+    if lowering and lowering.get("checked") and not lowering.get("supported", True):
+        payload["lowering_check"] = {
+            "supported": False,
+            "error": lowering.get("error"),
+            "repair_hint": lowering.get("hint"),
+        }
     return (
         "The previous Latent IR candidate failed deterministic verification. "
-        "Repair the program using the exact counterexamples below, or return feasible=false if unsupported. "
+        "Repair the program using the exact counterexamples and lowering_check diagnostics below, "
+        "or return feasible=false if unsupported. "
         "Return strict JSON only.\n\n"
         + json.dumps(payload, indent=2)
     )

@@ -1,0 +1,36 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "memory_copy",
+  "program_path": "runs_live_sonnet/mqtt__memory_copy/program.json",
+  "program_sha256": "de655c9773431364bdc259909840771271e89cee29b845b4dfa49202ca92ebef",
+  "static_cost_estimate": {
+    "unit": "session_slots",
+    "total_cost": 4,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 0,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      }
+    }
+  },
+  "verdict": "lowering_unsupported",
+  "target": "mqtt",
+  "target_version": null,
+  "reason": "a stored value may not depend on worker data",
+  "lowering": null,
+  "cases": []
+}

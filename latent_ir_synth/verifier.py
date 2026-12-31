@@ -134,15 +134,97 @@ def check_oracle(program: Program, spec: dict) -> dict:
     }
 
 
-def check_program(program: Program, capability_profile: dict, spec: dict) -> dict:
-    """Run full deterministic gate: capability check, oracle check, and cost estimate."""
+def _lowering_repair_hint(reason: str) -> str:
+    low = reason.lower()
+    if "loop count may exceed" in low:
+        return (
+            "Add an explicit branch before the loop that aborts with fail(code >= 100) "
+            "when the loop count exceeds the allowed bound."
+        )
+    if "one worker byte only" in low:
+        return (
+            "Rewrite multi-byte conditions as nested branches where each branch condition "
+            "depends on at most one input byte at a time."
+        )
+    if "stored value may not depend on worker data" in low:
+        return (
+            "Store constant or coordinator-derived bytes in output regions, selecting among "
+            "them via branches on worker bytes."
+        )
+    if "slot layout depends on coordinator data" in low:
+        return "Keep branch structure and slot projections independent of coordinator byte values."
+    return "Rewrite the program to satisfy the target backend lowering constraint."
+
+
+def check_lowering(program: Program, capability_profile: dict, spec: dict) -> dict:
+    """Run static backend lowering check without launching a live daemon."""
+    from .live_verify import LoweringUnsupportedError, get_live_backend
+
+    target_id = capability_profile.get("target_id") or capability_profile.get("target_name", "")
+    try:
+        backend = get_live_backend(target_id)
+    except LoweringUnsupportedError:
+        return {
+            "checked": False,
+            "supported": True,
+            "unit": None,
+            "primitive_count": None,
+            "error": None,
+            "hint": None,
+        }
+
+    try:
+        plan = backend.lower(program, spec)
+    except FileNotFoundError:
+        return {
+            "checked": False,
+            "supported": True,
+            "unit": None,
+            "primitive_count": None,
+            "error": None,
+            "hint": None,
+        }
+    except LoweringUnsupportedError as exc:
+        msg = str(exc)
+        return {
+            "checked": True,
+            "supported": False,
+            "unit": None,
+            "primitive_count": None,
+            "error": msg,
+            "hint": _lowering_repair_hint(msg),
+        }
+
+    return {
+        "checked": True,
+        "supported": True,
+        "unit": plan.unit,
+        "primitive_count": plan.primitive_count,
+        "error": None,
+        "hint": None,
+    }
+
+
+def check_program(
+    program: Program,
+    capability_profile: dict,
+    spec: dict,
+    verify_lowering: bool = False,
+) -> dict:
+    """Run full deterministic gate: capability check, oracle check, lowering check, and cost estimate."""
     cap = check_capability(program, capability_profile)
     oracle = check_oracle(program, spec)
     cost = estimate_cost(program, capability_profile)
+    lowering = None
     accepted = cap["feasible"] and oracle["passed"]
+    if verify_lowering and accepted:
+        lowering = check_lowering(program, capability_profile, spec)
+        if lowering["checked"] and not lowering["supported"]:
+            accepted = False
     return {
         "accepted": accepted,
         "capability": cap,
         "oracle": oracle,
+        "lowering": lowering,
         "cost": cost,
     }

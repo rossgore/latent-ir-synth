@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from .capability import export_capability_profile
+from .live_verify import verify_program_live
 from .pipeline import OpenAIProvider, ReplayProvider, synthesize_task
 
 
@@ -25,6 +26,14 @@ def main(argv=None):
     p_syn.add_argument("--base-url", default="http://127.0.0.1:18080/v1")
     p_syn.add_argument("--max-repairs", type=int, default=3)
     p_syn.add_argument("--candidates", type=int, default=1, help="Number of candidates to synthesize and rank by cost.")
+    p_syn.add_argument("--verify-lowering", action="store_true", help="Check backend lowering inside the repair loop.")
+
+    p_live = sub.add_parser("verify-live", help="Lower and verify a synthesized program.json on a live target.")
+    p_live.add_argument("--program", required=True, help="Path to accepted program.json.")
+    p_live.add_argument("--spec", required=True, help="Path to benchmark spec JSON.")
+    p_live.add_argument("--target", required=True, choices=["redis", "mqtt"], help="Live target backend.")
+    p_live.add_argument("--profile", default=None, help="Capability profile JSON for static cost comparison.")
+    p_live.add_argument("--out", default=None, help="Output path for live_verification.json.")
 
     args = parser.parse_args(argv)
     if args.cmd == "export-profile":
@@ -60,6 +69,7 @@ def main(argv=None):
                     provider,
                     max_repair_rounds=args.max_repairs,
                     num_candidates=args.candidates,
+                    verify_lowering=args.verify_lowering,
                 )
                 cost_str = (
                     f"{m['cost']['total_cost']} {m['cost']['unit']}"
@@ -80,4 +90,18 @@ def main(argv=None):
         (out_root / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(f"Wrote synthesis summary to {out_root / 'summary.md'}")
         return 0
+
+    if args.cmd == "verify-live":
+        out_path = Path(args.out) if args.out else Path(args.program).parent / "live_verification.json"
+        report = verify_program_live(
+            Path(args.program),
+            Path(args.spec),
+            args.target,
+            Path(args.profile) if args.profile else None,
+            out_path,
+        )
+        low = report.get("lowering") or {}
+        prim = f"{low.get('primitive_count')} {low.get('unit')}" if low else report.get("reason", "n/a")
+        print(f"[{report['target']}/{report['task_id']}] verdict={report['verdict']} lowering={prim} -> {out_path}")
+        return 0 if report["verdict"] == "live_verified" else 1
     return 0

@@ -1,0 +1,56 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "threshold_sentinel",
+  "program_path": "runs_live_gpt/mqtt__threshold_sentinel/program.json",
+  "program_sha256": "7d210898fd4372c0434f5488d5f349d2bd44345e16aca471ac748edd10b56c5b",
+  "static_cost_estimate": {
+    "unit": "session_slots",
+    "total_cost": 139,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 113,
+        "subtotal": 113
+      },
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": 4,
+        "subtotal": 8
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 2,
+        "subtotal": 2
+      }
+    }
+  },
+  "verdict": "lowering_unsupported",
+  "target": "mqtt",
+  "target_version": null,
+  "reason": "slot layout depends on coordinator data",
+  "lowering": null,
+  "cases": []
+}

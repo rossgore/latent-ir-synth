@@ -1,0 +1,88 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "publication_gate",
+  "program_path": "runs_live_gpt/redis__publication_gate/program.json",
+  "program_sha256": "ff07af7f161c6020c91dcfe1cc7c7cfce363658cad832faaed9e1662a8ef41f6",
+  "static_cost_estimate": {
+    "unit": "bitmap_gates",
+    "total_cost": 134,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 1,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 1,
+        "weight": 122,
+        "subtotal": 122
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 8,
+        "subtotal": 8
+      }
+    }
+  },
+  "verdict": "live_verified",
+  "target": "redis",
+  "target_version": "Redis server v=7.2.12 sha=00000000:0 malloc=libc bits=64 build=4db1677df88257fe",
+  "lowering": {
+    "unit": "bitmap_gates",
+    "primitive_count": 26,
+    "gate_count": 26,
+    "input_bit_keys": 16,
+    "max_loop_stages": 16
+  },
+  "cases": [
+    {
+      "case_id": "match_nonzero",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 26,
+      "elapsed_ms": 0.63
+    },
+    {
+      "case_id": "match_zero",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 26,
+      "elapsed_ms": 0.28
+    },
+    {
+      "case_id": "mismatch_a",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 26,
+      "elapsed_ms": 0.25
+    },
+    {
+      "case_id": "mismatch_b",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 26,
+      "elapsed_ms": 0.25
+    }
+  ]
+}

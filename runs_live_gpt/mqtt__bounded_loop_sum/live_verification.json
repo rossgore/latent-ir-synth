@@ -1,0 +1,46 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "bounded_loop_sum",
+  "program_path": "runs_live_gpt/mqtt__bounded_loop_sum/program.json",
+  "program_sha256": "f44888fbdf0870f4a463a033377b8c5831b15be52531028c454fbe0c3bc90466",
+  "static_cost_estimate": {
+    "unit": "session_slots",
+    "total_cost": 120,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 1,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 113,
+        "subtotal": 113
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 4,
+        "subtotal": 4
+      }
+    }
+  },
+  "verdict": "lowering_unsupported",
+  "target": "mqtt",
+  "target_version": null,
+  "reason": "loop count may exceed 16; guard it with an earlier branch",
+  "lowering": null,
+  "cases": []
+}

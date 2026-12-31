@@ -1,0 +1,46 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "multiparty_approval",
+  "program_path": "runs_live_sonnet/mqtt__multiparty_approval/program.json",
+  "program_sha256": "39ab57735ea2f66e6a1fc87b37e0a8fb70af4fa6e4d08dfb8869d21f67d6c948",
+  "static_cost_estimate": {
+    "unit": "session_slots",
+    "total_cost": 29,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 1,
+      "MEM_LOAD": 3,
+      "MEM_STORE": 2,
+      "ARITH": 3,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 3,
+        "weight": 1,
+        "subtotal": 3
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 3,
+        "weight": 4,
+        "subtotal": 12
+      }
+    }
+  },
+  "verdict": "lowering_unsupported",
+  "target": "mqtt",
+  "target_version": null,
+  "reason": "an expression may depend on one worker byte only",
+  "lowering": null,
+  "cases": []
+}

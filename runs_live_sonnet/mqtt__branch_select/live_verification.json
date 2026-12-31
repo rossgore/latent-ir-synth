@@ -1,0 +1,77 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "branch_select",
+  "program_path": "runs_live_sonnet/mqtt__branch_select/program.json",
+  "program_sha256": "4a55cbce316608f24f9b7a134d6efa0efe82992161cbb6fed6519aa3afdc0780",
+  "static_cost_estimate": {
+    "unit": "session_slots",
+    "total_cost": 15,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 1,
+      "MEM_LOAD": 1,
+      "MEM_STORE": 2,
+      "ARITH": 0,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      }
+    }
+  },
+  "verdict": "live_verified",
+  "target": "mqtt",
+  "target_version": "mosquitto version 2.0.22",
+  "lowering": {
+    "unit": "session_slots",
+    "primitive_count": 11,
+    "slot_count": 11,
+    "positive_slots": 11,
+    "negative_slots": 0,
+    "ownership": {
+      "cond": "worker"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "true_branch",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "trace_events": 34,
+      "elapsed_ms": 52.0
+    },
+    {
+      "case_id": "false_branch",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "trace_events": 34,
+      "elapsed_ms": 47.95
+    },
+    {
+      "case_id": "non_bool_reject",
+      "passed": true,
+      "reference_status": 2,
+      "live_status": 2,
+      "region_diffs": {},
+      "trace_events": 34,
+      "elapsed_ms": 47.96
+    }
+  ]
+}

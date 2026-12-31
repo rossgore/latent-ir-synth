@@ -1,0 +1,41 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "fail_no_rollback",
+  "program_path": "runs_live_gpt/mqtt__fail_no_rollback/program.json",
+  "program_sha256": "75acad5d79ff441ba89701b787c5865a651912c561feede129aaf576f619ddf7",
+  "static_cost_estimate": {
+    "unit": "session_slots",
+    "total_cost": 4,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 0,
+      "MEM_LOAD": 1,
+      "MEM_STORE": 1,
+      "ARITH": 0,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "MEM_LOAD": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 2,
+        "subtotal": 2
+      }
+    }
+  },
+  "verdict": "lowering_unsupported",
+  "target": "mqtt",
+  "target_version": null,
+  "reason": "a stored value may not depend on worker data",
+  "lowering": null,
+  "cases": []
+}

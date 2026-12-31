@@ -1,0 +1,79 @@
+{
+  "schema": "latent-ir-live-verification/0.1",
+  "task_id": "bounded_loop_sum",
+  "program_path": "runs_live_sonnet/redis__bounded_loop_sum/program.json",
+  "program_sha256": "c8faea0055147abf64e58fefddc24b6df670f232a8370359dc137f974c287701",
+  "static_cost_estimate": {
+    "unit": "bitmap_gates",
+    "total_cost": 408,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 1,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 397,
+        "subtotal": 397
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 8,
+        "subtotal": 8
+      }
+    }
+  },
+  "verdict": "live_verified",
+  "target": "redis",
+  "target_version": "Redis server v=7.2.12 sha=00000000:0 malloc=libc bits=64 build=4db1677df88257fe",
+  "lowering": {
+    "unit": "bitmap_gates",
+    "primitive_count": 382,
+    "gate_count": 382,
+    "input_bit_keys": 40,
+    "max_loop_stages": 16
+  },
+  "cases": [
+    {
+      "case_id": "zero_iters",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 382,
+      "elapsed_ms": 1.64
+    },
+    {
+      "case_id": "two_iters",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 382,
+      "elapsed_ms": 1.47
+    },
+    {
+      "case_id": "four_iters_wrap",
+      "passed": true,
+      "reference_status": 0,
+      "live_status": 0,
+      "region_diffs": {},
+      "gates_executed": 382,
+      "elapsed_ms": 1.54
+    }
+  ]
+}
