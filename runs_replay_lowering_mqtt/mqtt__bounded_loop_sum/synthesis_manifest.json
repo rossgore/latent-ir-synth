@@ -1,0 +1,245 @@
+{
+  "timestamp_utc": "2026-12-31T22:18:07.741289+00:00",
+  "task_id": "bounded_loop_sum",
+  "tier": 1,
+  "target_id": "mqtt",
+  "provider": "guided-lowering-replay",
+  "spec_sha256": "22e664832817e5907917f0169476f91522d8cb5efd91c6da72353a7e81d1329d",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "accepted",
+  "num_candidates": 1,
+  "verify_lowering": true,
+  "accepted_candidates": 1,
+  "selected_candidate_index": 0,
+  "cost_spread": {
+    "unit": "session_slots",
+    "min_cost": 139,
+    "max_cost": 139,
+    "savings": 0
+  },
+  "rounds_used": 2,
+  "program_sha256": "bf17ba763f9e1c7301f2bfbc27d785d154e172ee7d7b512bde5321eb51629215",
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 139,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 1,
+      "MEM_LOAD": 3,
+      "MEM_STORE": 1,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 113,
+        "subtotal": 113
+      },
+      "BRANCH": {
+        "count": 1,
+        "weight": 12,
+        "subtotal": 12
+      },
+      "MEM_LOAD": {
+        "count": 3,
+        "weight": 1,
+        "subtotal": 3
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": 4,
+        "subtotal": 8
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 2,
+        "subtotal": 2
+      }
+    }
+  },
+  "lowering": {
+    "checked": true,
+    "supported": true,
+    "unit": "session_slots",
+    "primitive_count": 17,
+    "error": null,
+    "hint": null
+  },
+  "candidates_summary": [
+    {
+      "candidate_index": 0,
+      "status": "accepted",
+      "rounds_used": 2,
+      "total_cost": 139,
+      "unit": "session_slots"
+    }
+  ],
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: initial",
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 3,
+          "cases_total": 3,
+          "counterexamples": []
+        },
+        "lowering": {
+          "checked": true,
+          "supported": false,
+          "unit": null,
+          "primitive_count": null,
+          "error": "loop count may exceed 16; guard it with an earlier branch",
+          "hint": "Add an explicit branch before the loop that aborts with fail(code >= 100) when the loop count exceeds the allowed bound."
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 120,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 0,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 1,
+            "ARITH": 1,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 113,
+              "subtotal": 113
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "ARITH": {
+              "count": 1,
+              "weight": 4,
+              "subtotal": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "feasible_claim": true,
+      "prediction": "PASS: guarded",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 3,
+          "cases_total": 3,
+          "counterexamples": []
+        },
+        "lowering": {
+          "checked": true,
+          "supported": true,
+          "unit": "session_slots",
+          "primitive_count": 17,
+          "error": null,
+          "hint": null
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 139,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 1,
+            "MEM_LOAD": 3,
+            "MEM_STORE": 1,
+            "ARITH": 2,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 113,
+              "subtotal": 113
+            },
+            "BRANCH": {
+              "count": 1,
+              "weight": 12,
+              "subtotal": 12
+            },
+            "MEM_LOAD": {
+              "count": 3,
+              "weight": 1,
+              "subtotal": 3
+            },
+            "MEM_STORE": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": 4,
+              "subtotal": 8
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": 2,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}
