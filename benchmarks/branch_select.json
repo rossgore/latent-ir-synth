@@ -1,0 +1,34 @@
+{
+  "id": "branch_select",
+  "tier": 1,
+  "description": "Read cond[0]. If cond[0] is 1, store 0x2a into out[0]. If cond[0] is 0, store 0x11 into out[0]. Any non-Boolean cond[0] must abort with ERR_NON_BOOLEAN (status 2) before writing out[0].",
+  "required_regions": [
+    {"name": "cond", "size": 1, "role": "input"},
+    {"name": "out", "size": 1, "role": "output"}
+  ],
+  "cases": [
+    {"id": "true_branch", "inputs_hex": {"cond": "01"}, "expected_status": 0, "expected_regions_hex": {"out": "2a"}},
+    {"id": "false_branch", "inputs_hex": {"cond": "00"}, "expected_status": 0, "expected_regions_hex": {"out": "11"}},
+    {"id": "non_bool_reject", "inputs_hex": {"cond": "02"}, "expected_status": 2, "expected_regions_hex": {"out": "00"}}
+  ],
+  "reference_program": {
+    "name": "branch_select",
+    "regions": [
+      {"name": "cond", "size": 1, "role": "input", "init_hex": null},
+      {"name": "out", "size": 1, "role": "output", "init_hex": null}
+    ],
+    "locals": [],
+    "body": [
+      {
+        "kind": "branch",
+        "cond": {"kind": "load", "region": "cond", "index": {"kind": "const", "value": 0}},
+        "then": [
+          {"kind": "store", "region": "out", "index": {"kind": "const", "value": 0}, "value": {"kind": "const", "value": 42}}
+        ],
+        "orelse": [
+          {"kind": "store", "region": "out", "index": {"kind": "const", "value": 0}, "value": {"kind": "const", "value": 17}}
+        ]
+      }
+    ]
+  }
+}

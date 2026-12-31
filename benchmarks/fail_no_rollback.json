@@ -1,0 +1,36 @@
+{
+  "id": "fail_no_rollback",
+  "tier": 1,
+  "description": "Store in[0] into out[0], then abort with FAIL(100) without rolling back out[0] and without executing any subsequent store.",
+  "required_regions": [
+    {"name": "in", "size": 1, "role": "input"},
+    {"name": "out", "size": 2, "role": "output"}
+  ],
+  "cases": [
+    {"id": "preserves_prior_store", "inputs_hex": {"in": "7f"}, "expected_status": 100, "expected_regions_hex": {"out": "7f00"}},
+    {"id": "preserves_zero_store", "inputs_hex": {"in": "00"}, "expected_status": 100, "expected_regions_hex": {"out": "0000"}}
+  ],
+  "reference_program": {
+    "name": "fail_no_rollback",
+    "regions": [
+      {"name": "in", "size": 1, "role": "input", "init_hex": null},
+      {"name": "out", "size": 2, "role": "output", "init_hex": null}
+    ],
+    "locals": [],
+    "body": [
+      {
+        "kind": "store",
+        "region": "out",
+        "index": {"kind": "const", "value": 0},
+        "value": {"kind": "load", "region": "in", "index": {"kind": "const", "value": 0}}
+      },
+      {"kind": "fail", "code": 100},
+      {
+        "kind": "store",
+        "region": "out",
+        "index": {"kind": "const", "value": 1},
+        "value": {"kind": "const", "value": 255}
+      }
+    ]
+  }
+}

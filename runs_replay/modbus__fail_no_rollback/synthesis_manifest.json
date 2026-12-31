@@ -1,0 +1,101 @@
+{
+  "timestamp_utc": "2026-12-31T14:44:37.972933+00:00",
+  "task_id": "fail_no_rollback",
+  "tier": 1,
+  "target_id": "modbus",
+  "provider": "replay",
+  "spec_sha256": "f5545dd7a9f8b684917361cc22e976be8d0e6613f57fecbc7e8da3ad9d1c1ca0",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_capability_gate",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": {
+    "unit": "register_transactions",
+    "total_cost": 3,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 0,
+      "MEM_LOAD": 1,
+      "MEM_STORE": 2,
+      "ARITH": 0,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "MEM_LOAD": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": null,
+        "subtotal": null
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: reference program matches spec.",
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "required_ops": [
+            "MEM_LOAD",
+            "MEM_STORE",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": [
+            "FAIL"
+          ]
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 2,
+          "cases_total": 2,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "register_transactions",
+          "total_cost": 3,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 0,
+            "MEM_LOAD": 1,
+            "MEM_STORE": 2,
+            "ARITH": 0,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "MEM_LOAD": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": null,
+              "subtotal": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

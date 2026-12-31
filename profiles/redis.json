@@ -1,0 +1,46 @@
+{
+  "profile_version": "capability-profile/0.1",
+  "target_id": "redis",
+  "target_name": "Redis",
+  "target_version": "7.2.12",
+  "contracts_sha256": "faa954320f232df9e71b04fdd2e635b94927bef566c79ec9a86fb5484971da0e",
+  "source_entries_sha256": "4d526b28833d876983df4f8648e73ea7802dc8c777811f66b738a5922c052b3f",
+  "bound_contracts": [
+    "COMBINE_BITS",
+    "MEMORY_CELL"
+  ],
+  "rejected_contracts": [
+    "COMBINE_BITS",
+    "SELECT_ON_EQUAL"
+  ],
+  "deferred_contracts": [],
+  "control_flow_supported": true,
+  "control_flow_mechanism": "combine_bits",
+  "supported_ir_ops": [
+    "LOOP",
+    "BRANCH",
+    "MEM_LOAD",
+    "MEM_STORE",
+    "ARITH",
+    "FAIL"
+  ],
+  "constraints": {
+    "fixed_schedule_only": true,
+    "requires_bounded_loops": true,
+    "no_host_branching": true,
+    "release_bound": false
+  },
+  "cost_model": {
+    "unit": "bitmap_gates",
+    "op_weights": {
+      "MEM_LOAD": 1,
+      "MEM_STORE": 1,
+      "ARITH": 8,
+      "BRANCH": 122,
+      "LOOP": 397,
+      "FAIL": 4
+    },
+    "suppress_on_equal_bound": false,
+    "notes": "Weights reflect Redis 7.2.12 bitmap lowering costs on standalone fixtures."
+  }
+}

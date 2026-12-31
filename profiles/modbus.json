@@ -1,0 +1,39 @@
+{
+  "profile_version": "capability-profile/0.1",
+  "target_id": "modbus",
+  "target_name": "OpenPLC Runtime v4",
+  "target_version": "v4.4.1 (commit fe0ccceb9540), pymodbus 3.11.2",
+  "contracts_sha256": "faa954320f232df9e71b04fdd2e635b94927bef566c79ec9a86fb5484971da0e",
+  "source_entries_sha256": "f0e000397e75d2532b2727e4434c196c360100d917499ddcad792a1da88ad946",
+  "bound_contracts": [
+    "MEMORY_CELL"
+  ],
+  "rejected_contracts": [
+    "COMBINE_BITS",
+    "MEMORY_CELL",
+    "SELECT_ON_EQUAL",
+    "none yet"
+  ],
+  "deferred_contracts": [],
+  "control_flow_supported": false,
+  "control_flow_mechanism": "none",
+  "supported_ir_ops": [
+    "MEM_LOAD",
+    "MEM_STORE"
+  ],
+  "constraints": {
+    "fixed_schedule_only": true,
+    "requires_bounded_loops": true,
+    "no_host_branching": true,
+    "release_bound": false
+  },
+  "cost_model": {
+    "unit": "register_transactions",
+    "op_weights": {
+      "MEM_LOAD": 1,
+      "MEM_STORE": 1
+    },
+    "suppress_on_equal_bound": false,
+    "notes": "Memory-only target. Latent IR control flow and arithmetic are unsupported."
+  }
+}

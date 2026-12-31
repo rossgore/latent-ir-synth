@@ -1,0 +1,74 @@
+{
+  "name": "bounded_loop_sum",
+  "regions": [
+    {
+      "name": "n",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "data",
+      "size": 4,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "out",
+      "size": 1,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [
+    "acc"
+  ],
+  "body": [
+    {
+      "kind": "loop",
+      "var": "i",
+      "count": {
+        "kind": "load",
+        "region": "n",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      },
+      "body": [
+        {
+          "kind": "set",
+          "var": "acc",
+          "value": {
+            "kind": "binop",
+            "op": "add",
+            "left": {
+              "kind": "var",
+              "name": "acc"
+            },
+            "right": {
+              "kind": "load",
+              "region": "data",
+              "index": {
+                "kind": "var",
+                "name": "i"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "store",
+      "region": "out",
+      "index": {
+        "kind": "const",
+        "value": 0
+      },
+      "value": {
+        "kind": "var",
+        "name": "acc"
+      }
+    }
+  ]
+}

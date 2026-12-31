@@ -1,0 +1,9 @@
+PROGRAM publication_gate
+  REGION coord role=input size=1
+  REGION worker role=input size=1
+  REGION gate role=output size=1
+BODY:
+  BRANCH (eq coord[0] worker[0]):
+    STORE gate[0] = 1
+  ELSE:
+    STORE gate[0] = 0

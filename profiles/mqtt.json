@@ -1,0 +1,53 @@
+{
+  "profile_version": "capability-profile/0.1",
+  "target_id": "mqtt",
+  "target_name": "Eclipse Mosquitto",
+  "target_version": "2.0.22",
+  "contracts_sha256": "faa954320f232df9e71b04fdd2e635b94927bef566c79ec9a86fb5484971da0e",
+  "source_entries_sha256": "df38f582aab85aeedcb579aebec4bc5a34bd8d0424b68a0b4ec2c97b0b4e7693",
+  "bound_contracts": [
+    "MEMORY_CELL",
+    "RELEASE",
+    "SELECT_ON_EQUAL",
+    "SUPPRESS_ON_EQUAL"
+  ],
+  "rejected_contracts": [
+    "ORDERED_EFFECTS",
+    "SELECT_ON_EQUAL",
+    "SUPPRESS_ON_EQUAL",
+    "none yet"
+  ],
+  "deferred_contracts": [
+    "SELECT_ON_EQUAL",
+    "none yet"
+  ],
+  "control_flow_supported": true,
+  "control_flow_mechanism": "select_on_equal",
+  "supported_ir_ops": [
+    "LOOP",
+    "BRANCH",
+    "MEM_LOAD",
+    "MEM_STORE",
+    "ARITH",
+    "FAIL"
+  ],
+  "constraints": {
+    "fixed_schedule_only": true,
+    "requires_bounded_loops": true,
+    "no_host_branching": true,
+    "release_bound": true
+  },
+  "cost_model": {
+    "unit": "session_slots",
+    "op_weights": {
+      "MEM_LOAD": 1,
+      "MEM_STORE": 1,
+      "ARITH": 4,
+      "BRANCH": 12,
+      "LOOP": 113,
+      "FAIL": 2
+    },
+    "suppress_on_equal_bound": true,
+    "notes": "Weights reflect Mosquitto 2.0.22 session-slot costs. Bound SUPPRESS_ON_EQUAL halves not-equal comparator slot count."
+  }
+}

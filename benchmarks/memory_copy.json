@@ -1,0 +1,35 @@
+{
+  "id": "memory_copy",
+  "tier": 3,
+  "description": "Straight-line memory transfer requiring only MEM_LOAD and MEM_STORE (feasible on memory-only targets such as OpenPLC Modbus). Copy src[0] into dst[0] and src[1] into dst[1].",
+  "required_regions": [
+    {"name": "src", "size": 2, "role": "input"},
+    {"name": "dst", "size": 2, "role": "output"}
+  ],
+  "cases": [
+    {"id": "copy_pattern_a", "inputs_hex": {"src": "ab34"}, "expected_status": 0, "expected_regions_hex": {"dst": "ab34"}},
+    {"id": "copy_zero", "inputs_hex": {"src": "00ff"}, "expected_status": 0, "expected_regions_hex": {"dst": "00ff"}}
+  ],
+  "reference_program": {
+    "name": "memory_copy",
+    "regions": [
+      {"name": "src", "size": 2, "role": "input", "init_hex": null},
+      {"name": "dst", "size": 2, "role": "output", "init_hex": null}
+    ],
+    "locals": [],
+    "body": [
+      {
+        "kind": "store",
+        "region": "dst",
+        "index": {"kind": "const", "value": 0},
+        "value": {"kind": "load", "region": "src", "index": {"kind": "const", "value": 0}}
+      },
+      {
+        "kind": "store",
+        "region": "dst",
+        "index": {"kind": "const", "value": 1},
+        "value": {"kind": "load", "region": "src", "index": {"kind": "const", "value": 1}}
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "publication_gate",
+  "tier": 2,
+  "description": "Two-party publication gate over disjoint input regions coord[0] and worker[0]. Store 0x01 into gate[0] when coord[0] equals worker[0], and 0x00 otherwise.",
+  "required_regions": [
+    {"name": "coord", "size": 1, "role": "input"},
+    {"name": "worker", "size": 1, "role": "input"},
+    {"name": "gate", "size": 1, "role": "output"}
+  ],
+  "cases": [
+    {"id": "match_nonzero", "inputs_hex": {"coord": "05", "worker": "05"}, "expected_status": 0, "expected_regions_hex": {"gate": "01"}},
+    {"id": "match_zero", "inputs_hex": {"coord": "00", "worker": "00"}, "expected_status": 0, "expected_regions_hex": {"gate": "01"}},
+    {"id": "mismatch_a", "inputs_hex": {"coord": "05", "worker": "06"}, "expected_status": 0, "expected_regions_hex": {"gate": "00"}},
+    {"id": "mismatch_b", "inputs_hex": {"coord": "ff", "worker": "01"}, "expected_status": 0, "expected_regions_hex": {"gate": "00"}}
+  ],
+  "reference_program": {
+    "name": "publication_gate",
+    "regions": [
+      {"name": "coord", "size": 1, "role": "input", "init_hex": null},
+      {"name": "worker", "size": 1, "role": "input", "init_hex": null},
+      {"name": "gate", "size": 1, "role": "output", "init_hex": null}
+    ],
+    "locals": [],
+    "body": [
+      {
+        "kind": "branch",
+        "cond": {
+          "kind": "binop",
+          "op": "eq",
+          "left": {"kind": "load", "region": "coord", "index": {"kind": "const", "value": 0}},
+          "right": {"kind": "load", "region": "worker", "index": {"kind": "const", "value": 0}}
+        },
+        "then": [
+          {"kind": "store", "region": "gate", "index": {"kind": "const", "value": 0}, "value": {"kind": "const", "value": 1}}
+        ],
+        "orelse": [
+          {"kind": "store", "region": "gate", "index": {"kind": "const", "value": 0}, "value": {"kind": "const", "value": 0}}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+PROGRAM branch_select
+  REGION cond role=input size=1
+  REGION out role=output size=1
+BODY:
+  BRANCH cond[0]:
+    STORE out[0] = 42
+  ELSE:
+    STORE out[0] = 17

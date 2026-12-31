@@ -1,0 +1,6 @@
+PROGRAM memory_copy
+  REGION src role=input size=2
+  REGION dst role=output size=2
+BODY:
+  STORE dst[0] = src[0]
+  STORE dst[1] = src[1]
