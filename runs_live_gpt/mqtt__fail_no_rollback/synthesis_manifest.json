@@ -1,0 +1,103 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:11.514931+00:00",
+  "task_id": "fail_no_rollback",
+  "tier": 1,
+  "target_id": "mqtt",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "f5545dd7a9f8b684917361cc22e976be8d0e6613f57fecbc7e8da3ad9d1c1ca0",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "75acad5d79ff441ba89701b787c5865a651912c561feede129aaf576f619ddf7",
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 4,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 0,
+      "MEM_LOAD": 1,
+      "MEM_STORE": 1,
+      "ARITH": 0,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "MEM_LOAD": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 2,
+        "subtotal": 2
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: The oracle should observe out[0] written from in[0] and then termination with status 100, costing 3 session slots.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "MEM_LOAD",
+            "MEM_STORE",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 2,
+          "cases_total": 2,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 4,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 0,
+            "MEM_LOAD": 1,
+            "MEM_STORE": 1,
+            "ARITH": 0,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "MEM_LOAD": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "MEM_STORE": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": 2,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:47.673142+00:00",
+  "task_id": "memory_copy",
+  "tier": 3,
+  "target_id": "modbus",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "b477ddeb4aac3cbb6e24aa2b0a2abe6f767d44cddfc0f1569635bd00da7e4c5e",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "de655c9773431364bdc259909840771271e89cee29b845b4dfa49202ca92ebef",
+  "cost": {
+    "unit": "register_transactions",
+    "total_cost": 4,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 0,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: The program should copy both bytes from src to dst with cost 4 register transactions (2 loads, 2 stores).",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "supported_ops": [
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 2,
+          "cases_total": 2,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "register_transactions",
+          "total_cost": 4,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 0,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 2,
+            "ARITH": 0,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}

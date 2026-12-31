@@ -1,0 +1,13 @@
+PROGRAM publication_gate
+  REGION coord role=input size=1
+  REGION worker role=input size=1
+  REGION gate role=output size=1
+  LOCALS c, w, eq
+BODY:
+  SET c = coord[0]
+  SET w = worker[0]
+  SET eq = (eq c w)
+  BRANCH eq:
+    STORE gate[0] = 1
+  ELSE:
+    STORE gate[0] = 0

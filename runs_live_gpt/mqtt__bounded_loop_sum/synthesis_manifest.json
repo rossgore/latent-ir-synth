@@ -1,0 +1,140 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:09.854405+00:00",
+  "task_id": "bounded_loop_sum",
+  "tier": 1,
+  "target_id": "mqtt",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "22e664832817e5907917f0169476f91522d8cb5efd91c6da72353a7e81d1329d",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "accepted",
+  "rounds_used": 2,
+  "program_sha256": "f44888fbdf0870f4a463a033377b8c5831b15be52531028c454fbe0c3bc90466",
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 120,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 1,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 113,
+        "subtotal": 113
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 4,
+        "subtotal": 4
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "assignment to undeclared local 'acc'"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "error": "static validation error: assignment to undeclared local 'acc'"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "feasible_claim": true,
+      "prediction": "PASS: The repaired program should pass verification with linear cost in n and produce the sum of the first n data elements.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 3,
+          "cases_total": 3,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 120,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 0,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 1,
+            "ARITH": 1,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 113,
+              "subtotal": 113
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "ARITH": {
+              "count": 1,
+              "weight": 4,
+              "subtotal": 4
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "timestamp_utc": "2026-12-31T14:53:19.579653+00:00",
+  "task_id": "memory_copy",
+  "tier": 3,
+  "target_id": "redis",
+  "provider": "openai:claude_sonnet_4_6",
+  "spec_sha256": "b477ddeb4aac3cbb6e24aa2b0a2abe6f767d44cddfc0f1569635bd00da7e4c5e",
+  "capability_profile_sha256": "a389251243691f3fb72e256833a1faa745f5252f965c12c51d7ca7a3565dcffb",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "cd783810666e282baafd7ca7366eb4a1faed091e9b775cf20e470489019b8a03",
+  "cost": {
+    "unit": "bitmap_gates",
+    "total_cost": 4,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 2,
+      "ARITH": 0,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: Both test cases will copy src[0] and src[1] into dst[0] and dst[1] respectively at a cost of 4 bitmap_gates (2 loads + 2 stores).",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 2,
+          "cases_total": 2,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": 4,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 0,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 2,
+            "ARITH": 0,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}

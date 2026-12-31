@@ -1,0 +1,269 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:04.575413+00:00",
+  "task_id": "branch_select",
+  "tier": 1,
+  "target_id": "mqtt",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "99f68beb95d42041717f69b9cf242ffedbb1a943be3f2c1778d339458fe06a1a",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "rejected",
+  "rounds_used": 4,
+  "program_sha256": null,
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 37,
+    "op_counts": {
+      "LOOP": 0,
+      "BRANCH": 2,
+      "MEM_LOAD": 1,
+      "MEM_STORE": 2,
+      "ARITH": 2,
+      "FAIL": 1
+    },
+    "breakdown": {
+      "BRANCH": {
+        "count": 2,
+        "weight": 12,
+        "subtotal": 24
+      },
+      "MEM_LOAD": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "MEM_STORE": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "ARITH": {
+        "count": 2,
+        "weight": 4,
+        "subtotal": 8
+      },
+      "FAIL": {
+        "count": 1,
+        "weight": 2,
+        "subtotal": 2
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "assignment to undeclared local 'c'"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "error": "static validation error: assignment to undeclared local 'c'"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "FAIL codes must be integers >= 100"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "error": "static validation error: FAIL codes must be integers >= 100"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 2,
+      "feasible_claim": true,
+      "prediction": "PASS: The repaired program should satisfy static validation and produce 17 for cond=0, 42 for cond=1, and fail with a legal code for any other input, with minimal cost.",
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 2,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "case_id": "non_bool_reject",
+              "inputs_hex": {
+                "cond": "02"
+              },
+              "expected_status": 2,
+              "actual_status": 100,
+              "region_diffs": {}
+            }
+          ]
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 37,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 2,
+            "MEM_LOAD": 1,
+            "MEM_STORE": 2,
+            "ARITH": 2,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "BRANCH": {
+              "count": 2,
+              "weight": 12,
+              "subtotal": 24
+            },
+            "MEM_LOAD": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": 4,
+              "subtotal": 8
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": 2,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "feasible_claim": true,
+      "prediction": "PASS: The repaired program should now abort with code 2 on non-boolean inputs like 2, while preserving the intended outputs for 0 and 1 at minimal cost.",
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH",
+            "FAIL"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 2,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "case_id": "non_bool_reject",
+              "inputs_hex": {
+                "cond": "02"
+              },
+              "expected_status": 2,
+              "actual_status": 100,
+              "region_diffs": {}
+            }
+          ]
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 37,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 2,
+            "MEM_LOAD": 1,
+            "MEM_STORE": 2,
+            "ARITH": 2,
+            "FAIL": 1
+          },
+          "breakdown": {
+            "BRANCH": {
+              "count": 2,
+              "weight": 12,
+              "subtotal": 24
+            },
+            "MEM_LOAD": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": 4,
+              "subtotal": 8
+            },
+            "FAIL": {
+              "count": 1,
+              "weight": 2,
+              "subtotal": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "fail_no_rollback",
+  "regions": [
+    {
+      "name": "in",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "out",
+      "size": 2,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [],
+  "body": [
+    {
+      "kind": "store",
+      "region": "out",
+      "index": {
+        "kind": "const",
+        "value": 0
+      },
+      "value": {
+        "kind": "load",
+        "region": "in",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "fail",
+      "code": 100
+    }
+  ]
+}

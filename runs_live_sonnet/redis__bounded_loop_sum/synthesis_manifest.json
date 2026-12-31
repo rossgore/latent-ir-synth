@@ -1,0 +1,114 @@
+{
+  "timestamp_utc": "2026-12-31T14:53:10.159833+00:00",
+  "task_id": "bounded_loop_sum",
+  "tier": 1,
+  "target_id": "redis",
+  "provider": "openai:claude_sonnet_4_6",
+  "spec_sha256": "22e664832817e5907917f0169476f91522d8cb5efd91c6da72353a7e81d1329d",
+  "capability_profile_sha256": "a389251243691f3fb72e256833a1faa745f5252f965c12c51d7ca7a3565dcffb",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "c8faea0055147abf64e58fefddc24b6df670f232a8370359dc137f974c287701",
+  "cost": {
+    "unit": "bitmap_gates",
+    "total_cost": 408,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 1,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 397,
+        "subtotal": 397
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 8,
+        "subtotal": 8
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: All three cases (zero_iters, two_iters, four_iters_wrap) should produce the correct byte sums in out[0]; estimated cost is 1 LOOP (397) + 4 iterations \u00d7 (1 MEM_LOAD + 1 ARITH) + 1 MEM_STORE \u2248 405\u2013413 bitmap_gates depending on iteration count.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 3,
+          "cases_total": 3,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": 408,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 0,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 1,
+            "ARITH": 1,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 397,
+              "subtotal": 397
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "ARITH": {
+              "count": 1,
+              "weight": 8,
+              "subtotal": 8
+            }
+          }
+        }
+      }
+    }
+  ]
+}

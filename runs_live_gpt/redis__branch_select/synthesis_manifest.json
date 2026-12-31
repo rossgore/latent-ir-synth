@@ -1,0 +1,172 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:27.492592+00:00",
+  "task_id": "branch_select",
+  "tier": 1,
+  "target_id": "redis",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "99f68beb95d42041717f69b9cf242ffedbb1a943be3f2c1778d339458fe06a1a",
+  "capability_profile_sha256": "a389251243691f3fb72e256833a1faa745f5252f965c12c51d7ca7a3565dcffb",
+  "status": "rejected",
+  "rounds_used": 4,
+  "program_sha256": null,
+  "cost": {
+    "unit": "bitmap_gates",
+    "total_cost": null
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "assignment to undeclared local 'c'"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "error": "static validation error: assignment to undeclared local 'c'"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "FAIL codes must be integers >= 100"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "error": "static validation error: FAIL codes must be integers >= 100"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 2,
+      "feasible_claim": true,
+      "prediction": "PASS: The repaired program should deterministically write 42 when cond==1 and 17 otherwise, with no invalid failure paths and minimal cost.",
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "BRANCH",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 2,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "case_id": "non_bool_reject",
+              "inputs_hex": {
+                "cond": "02"
+              },
+              "expected_status": 2,
+              "actual_status": 0,
+              "region_diffs": {}
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": 263,
+          "op_counts": {
+            "LOOP": 0,
+            "BRANCH": 2,
+            "MEM_LOAD": 1,
+            "MEM_STORE": 2,
+            "ARITH": 2,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "BRANCH": {
+              "count": 2,
+              "weight": 122,
+              "subtotal": 244
+            },
+            "MEM_LOAD": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "MEM_STORE": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "ARITH": {
+              "count": 2,
+              "weight": 8,
+              "subtotal": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "FAIL codes must be integers >= 100"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "error": "static validation error: FAIL codes must be integers >= 100"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    }
+  ]
+}

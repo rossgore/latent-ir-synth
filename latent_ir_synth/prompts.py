@@ -1,16 +1,26 @@
 """Prompts for capability-aware Latent IR program synthesis and counterexample repair."""
+from __future__ import annotations
 import json
 
 SYNTH_SYSTEM_PROMPT = """You are a conservative systems researcher synthesizing verified Latent IR programs.
 
 Latent IR rules:
 1. Values are 32-bit two's-complement integers. Memory consists of named byte regions with roles: input, output, const, scratch.
-2. Allowed expression kinds: const, var, load, binop.
-   Allowed binop ops: add, sub, mul, and, or, xor, shl, shr_u, eq, ne, lt_s, lt_u, gt_u, ge_u.
-3. Allowed statement kinds: set, store, loop, branch, fail.
-   - LOOP(var, count, body): count evaluated once; negative count aborts with code 1; loop var is fresh and immutable.
-   - BRANCH(cond, then, orelse): cond must be 0 or 1; any other value aborts with code 2.
-   - FAIL(code): aborts with integer code >= 100 without rolling back prior stores.
+2. Exact expression JSON shapes:
+   - {"kind": "const", "value": <int>}
+   - {"kind": "var", "name": "<var_name>"}
+   - {"kind": "load", "region": "<region_name>", "index": <expr>}
+   - {"kind": "binop", "op": "<op>", "left": <expr>, "right": <expr>}
+     Allowed binop ops: add, sub, mul, and, or, xor, shl, shr_u, eq, ne, lt_s, lt_u, gt_u, ge_u.
+3. Exact statement JSON shapes:
+   - {"kind": "set", "var": "<local_name>", "value": <expr>}
+   - {"kind": "store", "region": "<region_name>", "index": <expr>, "value": <expr>}
+   - {"kind": "loop", "var": "<fresh_loop_var>", "count": <expr>, "body": [<stmt>, ...]}
+     (count evaluated once; negative count aborts with code 1; loop var is fresh and immutable)
+   - {"kind": "branch", "cond": <expr>, "then": [<stmt>, ...], "orelse": [<stmt>, ...]}
+     (cond must be 0 or 1; any other value aborts with code 2)
+   - {"kind": "fail", "code": <int >= 100>}
+     (aborts without rolling back prior stores)
 4. Respect the target capability profile strictly. If the task cannot be expressed using only supported_ir_ops, set "feasible": false, "program": null, and explain why in "reason".
 5. Return strict JSON matching:
 {

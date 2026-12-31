@@ -1,0 +1,9 @@
+PROGRAM memory_copy
+  REGION src role=input size=2
+  REGION dst role=output size=2
+  LOCALS b0, b1
+BODY:
+  SET b0 = src[0]
+  SET b1 = src[1]
+  STORE dst[0] = b0
+  STORE dst[1] = b1

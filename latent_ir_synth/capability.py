@@ -5,6 +5,7 @@ from gadget-discovery-harness and produces a capability_profile.json describing
 which Latent IR operations the target can execute, the control-flow mechanism,
 and target-specific cost weights.
 """
+from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path

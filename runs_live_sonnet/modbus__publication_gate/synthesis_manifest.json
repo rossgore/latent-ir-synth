@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-31T14:53:28.874044+00:00",
+  "task_id": "publication_gate",
+  "tier": 2,
+  "target_id": "modbus",
+  "provider": "openai:claude_sonnet_4_6",
+  "spec_sha256": "9825c0992231197ab48f09feb11110e5fc8964fb5458fa179390a2c419829cdb",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_infeasible",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": null,
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": false,
+      "reason": "The task requires comparing two values and conditionally storing 0x01 or 0x00, which demands either arithmetic (eq/branch) or control flow; the target capability profile supports only MEM_LOAD and MEM_STORE with no arithmetic ops and no control flow, making it impossible to express the conditional equality check.",
+      "verdict": null
+    }
+  ]
+}

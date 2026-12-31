@@ -2,9 +2,10 @@
 import sys
 from pathlib import Path
 
-_LATENT_IR_ROOT = Path(__file__).resolve().parent.parent.parent / "latent-ir"
-if _LATENT_IR_ROOT.is_dir() and str(_LATENT_IR_ROOT) not in sys.path:
-    sys.path.insert(0, str(_LATENT_IR_ROOT))
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+for _cand in (_REPO_ROOT.parent / "latent-ir", _REPO_ROOT / "vendor"):
+    if _cand.is_dir() and str(_cand) not in sys.path:
+        sys.path.insert(0, str(_cand))
 
 from latent_ir.ir import BinOp, Branch, Fail, Load, Loop, Program, Set, Store, requirements
 from latent_ir.ir_interpreter import execute

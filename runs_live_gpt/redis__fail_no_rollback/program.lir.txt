@@ -1,0 +1,6 @@
+PROGRAM fail_no_rollback
+  REGION in role=input size=1
+  REGION out role=output size=2
+BODY:
+  STORE out[0] = in[0]
+  FAIL 100

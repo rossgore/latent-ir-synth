@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:41.632890+00:00",
+  "task_id": "branch_select",
+  "tier": 1,
+  "target_id": "modbus",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "99f68beb95d42041717f69b9cf242ffedbb1a943be3f2c1778d339458fe06a1a",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_infeasible",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": null,
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": false,
+      "reason": "The target is memory-only and does not support control flow or arithmetic, so it cannot enforce the boolean check required to abort on cond[0] == 2 before writing out[0].",
+      "verdict": null
+    }
+  ]
+}

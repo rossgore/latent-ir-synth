@@ -1,0 +1,11 @@
+PROGRAM bounded_loop_sum
+  REGION n role=input size=1
+  REGION data role=input size=4
+  REGION out role=output size=1
+  LOCALS count, acc
+BODY:
+  SET count = n[0]
+  SET acc = 0
+  LOOP i IN 0..count:
+    SET acc = (add acc data[i])
+  STORE out[0] = acc

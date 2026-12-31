@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:42.671711+00:00",
+  "task_id": "bounded_loop_sum",
+  "tier": 1,
+  "target_id": "modbus",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "22e664832817e5907917f0169476f91522d8cb5efd91c6da72353a7e81d1329d",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_infeasible",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": null,
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": false,
+      "reason": "The target supports only memory loads and stores with no arithmetic or control flow, but this task requires reading a count, iterating conditionally, and accumulating a sum.",
+      "verdict": null
+    }
+  ]
+}

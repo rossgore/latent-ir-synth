@@ -1,0 +1,114 @@
+{
+  "timestamp_utc": "2026-12-31T14:52:41.888572+00:00",
+  "task_id": "bounded_loop_sum",
+  "tier": 1,
+  "target_id": "mqtt",
+  "provider": "openai:claude_sonnet_4_6",
+  "spec_sha256": "22e664832817e5907917f0169476f91522d8cb5efd91c6da72353a7e81d1329d",
+  "capability_profile_sha256": "c3f4059c512d0a27768c0e8e70b185575a8636928a5172f8050777c18e1d720d",
+  "status": "accepted",
+  "rounds_used": 1,
+  "program_sha256": "c8faea0055147abf64e58fefddc24b6df670f232a8370359dc137f974c287701",
+  "cost": {
+    "unit": "session_slots",
+    "total_cost": 120,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 1,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 113,
+        "subtotal": 113
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 4,
+        "subtotal": 4
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "prediction": "PASS: All three cases (zero_iters, two_iters, four_iters_wrap) should produce correct byte-sum outputs with moderate session-slot cost dominated by the LOOP opcode weight.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 3,
+          "cases_total": 3,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "session_slots",
+          "total_cost": 120,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 0,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 1,
+            "ARITH": 1,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 113,
+              "subtotal": 113
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "ARITH": {
+              "count": 1,
+              "weight": 4,
+              "subtotal": 4
+            }
+          }
+        }
+      }
+    }
+  ]
+}

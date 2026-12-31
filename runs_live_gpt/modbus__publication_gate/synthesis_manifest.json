@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:45.670245+00:00",
+  "task_id": "publication_gate",
+  "tier": 2,
+  "target_id": "modbus",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "9825c0992231197ab48f09feb11110e5fc8964fb5458fa179390a2c419829cdb",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_infeasible",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": null,
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": false,
+      "reason": "The target is memory-only and supports only loads and stores, but this task requires comparing two inputs and conditionally selecting 0x01 or 0x00, which cannot be expressed without arithmetic or control flow.",
+      "verdict": null
+    }
+  ]
+}

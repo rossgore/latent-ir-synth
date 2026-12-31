@@ -1,0 +1,140 @@
+{
+  "timestamp_utc": "2026-12-31T14:51:33.429675+00:00",
+  "task_id": "bounded_loop_sum",
+  "tier": 1,
+  "target_id": "redis",
+  "provider": "openai:gpt_5_4_mini",
+  "spec_sha256": "22e664832817e5907917f0169476f91522d8cb5efd91c6da72353a7e81d1329d",
+  "capability_profile_sha256": "a389251243691f3fb72e256833a1faa745f5252f965c12c51d7ca7a3565dcffb",
+  "status": "accepted",
+  "rounds_used": 2,
+  "program_sha256": "c8faea0055147abf64e58fefddc24b6df670f232a8370359dc137f974c287701",
+  "cost": {
+    "unit": "bitmap_gates",
+    "total_cost": 408,
+    "op_counts": {
+      "LOOP": 1,
+      "BRANCH": 0,
+      "MEM_LOAD": 2,
+      "MEM_STORE": 1,
+      "ARITH": 1,
+      "FAIL": 0
+    },
+    "breakdown": {
+      "LOOP": {
+        "count": 1,
+        "weight": 397,
+        "subtotal": 397
+      },
+      "MEM_LOAD": {
+        "count": 2,
+        "weight": 1,
+        "subtotal": 2
+      },
+      "MEM_STORE": {
+        "count": 1,
+        "weight": 1,
+        "subtotal": 1
+      },
+      "ARITH": {
+        "count": 1,
+        "weight": 8,
+        "subtotal": 8
+      }
+    }
+  },
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": true,
+      "verdict": {
+        "accepted": false,
+        "capability": {
+          "feasible": false,
+          "unsupported_ops": [],
+          "error": "assignment to undeclared local 'count'"
+        },
+        "oracle": {
+          "passed": false,
+          "cases_passed": 0,
+          "cases_total": 3,
+          "counterexamples": [
+            {
+              "error": "static validation error: assignment to undeclared local 'count'"
+            }
+          ]
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "feasible_claim": true,
+      "prediction": "PASS: The repaired program should satisfy static validation and compute the sum of the first n data elements with the same loop cost as before.",
+      "verdict": {
+        "accepted": true,
+        "capability": {
+          "feasible": true,
+          "required_ops": [
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE",
+            "ARITH"
+          ],
+          "supported_ops": [
+            "ARITH",
+            "BRANCH",
+            "FAIL",
+            "LOOP",
+            "MEM_LOAD",
+            "MEM_STORE"
+          ],
+          "unsupported_ops": []
+        },
+        "oracle": {
+          "passed": true,
+          "cases_passed": 3,
+          "cases_total": 3,
+          "counterexamples": []
+        },
+        "cost": {
+          "unit": "bitmap_gates",
+          "total_cost": 408,
+          "op_counts": {
+            "LOOP": 1,
+            "BRANCH": 0,
+            "MEM_LOAD": 2,
+            "MEM_STORE": 1,
+            "ARITH": 1,
+            "FAIL": 0
+          },
+          "breakdown": {
+            "LOOP": {
+              "count": 1,
+              "weight": 397,
+              "subtotal": 397
+            },
+            "MEM_LOAD": {
+              "count": 2,
+              "weight": 1,
+              "subtotal": 2
+            },
+            "MEM_STORE": {
+              "count": 1,
+              "weight": 1,
+              "subtotal": 1
+            },
+            "ARITH": {
+              "count": 1,
+              "weight": 8,
+              "subtotal": 8
+            }
+          }
+        }
+      }
+    }
+  ]
+}

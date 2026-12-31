@@ -1,0 +1,69 @@
+{
+  "name": "branch_select",
+  "regions": [
+    {
+      "name": "cond",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "out",
+      "size": 1,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [
+    "c"
+  ],
+  "body": [
+    {
+      "kind": "set",
+      "var": "c",
+      "value": {
+        "kind": "load",
+        "region": "cond",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "branch",
+      "cond": {
+        "kind": "var",
+        "name": "c"
+      },
+      "then": [
+        {
+          "kind": "store",
+          "region": "out",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 42
+          }
+        }
+      ],
+      "orelse": [
+        {
+          "kind": "store",
+          "region": "out",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 17
+          }
+        }
+      ]
+    }
+  ]
+}

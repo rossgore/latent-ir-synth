@@ -24,7 +24,14 @@ def _extract_json(text: str) -> dict:
         if lines and lines[-1].strip() == "```":
             lines = lines[:-1]
         s = "\n".join(lines).strip()
-    return json.loads(s)
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        start = s.find("{")
+        if start == -1:
+            raise
+        obj, _ = json.JSONDecoder().raw_decode(s[start:])
+        return obj
 
 
 class ReplayProvider:

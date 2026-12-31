@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-31T14:53:23.835830+00:00",
+  "task_id": "bounded_loop_sum",
+  "tier": 1,
+  "target_id": "modbus",
+  "provider": "openai:claude_sonnet_4_6",
+  "spec_sha256": "22e664832817e5907917f0169476f91522d8cb5efd91c6da72353a7e81d1329d",
+  "capability_profile_sha256": "b70cd4a782fa530448888c5aa2fcc683399b34f8d7cd10a449a24f58ecea4083",
+  "status": "refused_infeasible",
+  "rounds_used": 1,
+  "program_sha256": null,
+  "cost": null,
+  "attempts": [
+    {
+      "round": 0,
+      "feasible_claim": false,
+      "reason": "The target capability profile (OpenPLC Runtime v4) supports only MEM_LOAD and MEM_STORE with no control flow and no arithmetic ops, making it impossible to implement a loop, accumulation (add), or conditional zero-count handling required by this task.",
+      "verdict": null
+    }
+  ]
+}

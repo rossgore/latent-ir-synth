@@ -1,0 +1,105 @@
+{
+  "name": "publication_gate",
+  "regions": [
+    {
+      "name": "coord",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "worker",
+      "size": 1,
+      "role": "input",
+      "init_hex": null
+    },
+    {
+      "name": "gate",
+      "size": 1,
+      "role": "output",
+      "init_hex": null
+    }
+  ],
+  "locals": [
+    "c",
+    "w",
+    "eq"
+  ],
+  "body": [
+    {
+      "kind": "set",
+      "var": "c",
+      "value": {
+        "kind": "load",
+        "region": "coord",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "w",
+      "value": {
+        "kind": "load",
+        "region": "worker",
+        "index": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "kind": "set",
+      "var": "eq",
+      "value": {
+        "kind": "binop",
+        "op": "eq",
+        "left": {
+          "kind": "var",
+          "name": "c"
+        },
+        "right": {
+          "kind": "var",
+          "name": "w"
+        }
+      }
+    },
+    {
+      "kind": "branch",
+      "cond": {
+        "kind": "var",
+        "name": "eq"
+      },
+      "then": [
+        {
+          "kind": "store",
+          "region": "gate",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 1
+          }
+        }
+      ],
+      "orelse": [
+        {
+          "kind": "store",
+          "region": "gate",
+          "index": {
+            "kind": "const",
+            "value": 0
+          },
+          "value": {
+            "kind": "const",
+            "value": 0
+          }
+        }
+      ]
+    }
+  ]
+}
