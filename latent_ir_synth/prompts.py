@@ -82,3 +82,51 @@ def build_repair_user_prompt(spec: dict, capability_profile: dict, prior_program
         "Return strict JSON only.\n\n"
         + json.dumps(payload, indent=2)
     )
+
+
+def build_consortium_reasoning_prompt(
+    spec: dict,
+    capability_profile: dict,
+    member_results: list,
+) -> str:
+    """Build a prompt for the consortium reasoning layer to reconcile failed or disagreeing members."""
+    summarized = []
+    for res in member_results:
+        last_attempt = res["attempts"][-1] if res.get("attempts") else {}
+        verdict = last_attempt.get("verdict") or {}
+        oracle = verdict.get("oracle") or {}
+        lowering = verdict.get("lowering") or {}
+        summarized.append(
+            {
+                "member": res.get("member_name", f"member_{res.get('candidate_index', 0)}"),
+                "status": res.get("status"),
+                "rounds_used": res.get("rounds_used", 0),
+                "reason": last_attempt.get("reason", ""),
+                "counterexamples": oracle.get("counterexamples", [])[:2],
+                "lowering_error": lowering.get("error"),
+                "lowering_hint": lowering.get("hint"),
+            }
+        )
+    payload = {
+        "task_id": spec["id"],
+        "description": spec["description"],
+        "required_regions": spec.get("required_regions", []),
+        "cases": spec.get("cases", []),
+        "target_capability_profile": {
+            "target_name": capability_profile["target_name"],
+            "control_flow_supported": capability_profile["control_flow_supported"],
+            "control_flow_mechanism": capability_profile["control_flow_mechanism"],
+            "supported_ir_ops": capability_profile["supported_ir_ops"],
+            "cost_model": capability_profile["cost_model"],
+        },
+        "consortium_member_outcomes": summarized,
+    }
+    return (
+        "You are the reasoning layer for a multi-model Latent IR synthesis consortium. "
+        "None of the individual members produced a verified program, or the members disagreed on feasibility. "
+        "Review their outcomes, counterexamples, and lowering diagnostics below. "
+        "Synthesize one repaired Latent IR program that passes all cases and capability constraints, "
+        "or return feasible=false with a clear reason if the target cannot support the task. "
+        "Return strict JSON only.\n\n"
+        + json.dumps(payload, indent=2)
+    )

@@ -1,0 +1,38 @@
+{
+  "name": "open-hf-consortium",
+  "description": "Standalone Hugging Face consortium matching Llama-3, Mistral, and Qwen2.5 members with an open gpt-oss reasoning layer.",
+  "members": [
+    {
+      "kind": "hf_local",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "adapter_path": null,
+      "load_in_4bit": true,
+      "max_new_tokens": 2048,
+      "temperature": 0.0
+    },
+    {
+      "kind": "hf_local",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "adapter_path": null,
+      "load_in_4bit": true,
+      "max_new_tokens": 2048,
+      "temperature": 0.0
+    },
+    {
+      "kind": "hf_local",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "adapter_path": null,
+      "load_in_4bit": true,
+      "max_new_tokens": 2048,
+      "temperature": 0.0
+    }
+  ],
+  "reasoner": {
+    "kind": "hf_local",
+    "model_id": "openai/gpt-oss-20b",
+    "adapter_path": null,
+    "load_in_4bit": true,
+    "max_new_tokens": 2048,
+    "temperature": 0.0
+  }
+}
